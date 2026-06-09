@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraFocus — Minimalist Focus Dashboard & Pomodoro</title>
+  <meta name="description" content="A beautiful, premium glassmorphism Pomodoro tracker and focus dashboard featuring Web Audio ambient soundscapes, local storage task management, and stats tracking.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-purple">
+  <!-- Dynamic Glow Backgrounds -->
+  <div class="glow-bg glow-1"></div>
+  <div class="glow-bg glow-2"></div>
+  
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <i class="fa-solid fa-wind logo-icon"></i>
+        <h1>AuraFocus</h1>
+      </div>
+      <div class="theme-selector">
+        <button class="theme-btn active" data-theme="purple" title="Aura Purple"></button>
+        <button class="theme-btn" data-theme="emerald" title="Emerald Forest"></button>
+        <button class="theme-btn" data-theme="sunset" title="Sunset Glow"></button>
+        <button class="theme-btn" data-theme="space" title="Deep Space"></button>
+      </div>
+    </header>
+
+    <!-- Main Grid Dashboard -->
+    <main class="dashboard-grid">
+      
+      <!-- Section 1: Pomodoro Timer -->
+      <section class="glass-card timer-section">
+        <div class="timer-modes">
+          <button class="mode-btn active" data-mode="pomodoro">Focus</button>
+          <button class="mode-btn" data-mode="shortBreak">Short Break</button>
+          <button class="mode-btn" data-mode="longBreak">Long Break</button>
+        </div>
+        
+        <div class="timer-display-container">
+          <svg class="progress-ring" width="280" height="280">
+            <circle class="progress-ring-bg" stroke="rgba(255, 255, 255, 0.05)" stroke-width="8" fill="transparent" r="130" cx="140" cy="140"/>
+            <circle class="progress-ring-fill" stroke="var(--primary-glow)" stroke-width="8" fill="transparent" r="130" cx="140" cy="140"/>
+          </svg>
+          <div class="timer-text">
+            <span id="timer-countdown">25:00</span>
+            <span id="timer-label">Stay Focused</span>
+          </div>
+        </div>
+        
+        <div class="timer-controls">
+          <button id="ctrl-reset" class="icon-btn" title="Reset Timer"><i class="fa-solid fa-rotate-right"></i></button>
+          <button id="ctrl-toggle" class="play-btn" title="Play/Pause"><i class="fa-solid fa-play"></i></button>
+          <button id="ctrl-skip" class="icon-btn" title="Skip Session"><i class="fa-solid fa-forward"></i></button>
+        </div>
+      </section>
+
+      <!-- Section 2: Tasks & To-Do -->
+      <section class="glass-card tasks-section">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-list-check"></i> Tasks</h2>
+          <span id="task-stats" class="badge">0 completed</span>
+        </div>
+        
+        <div class="tasks-body">
+          <form id="task-form">
+            <input type="text" id="task-input" placeholder="What are you working on?" required autocomplete="off">
+            <button type="submit" class="add-task-btn" title="Add task"><i class="fa-solid fa-plus"></i></button>
+          </form>
+          
+          <ul id="task-list" class="task-list">
+            <!-- Dynamic Tasks -->
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 3: Ambient Soundscapes (Web Audio API Synthesized!) -->
+      <section class="glass-card ambient-section">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-volume-high"></i> Soundscapes</h2>
+        </div>
+        <div class="sounds-grid">
+          <!-- Rain Sound Card -->
+          <div class="sound-card" data-sound="rain">
+            <div class="sound-info">
+              <i class="fa-solid fa-cloud-showers-heavy sound-icon"></i>
+              <span>Rainfall</span>
+            </div>
+            <input type="range" class="sound-volume" min="0" max="1" step="0.05" value="0">
+          </div>
+          
+          <!-- Ocean Waves Card -->
+          <div class="sound-card" data-sound="ocean">
+            <div class="sound-info">
+              <i class="fa-solid fa-water sound-icon"></i>
+              <span>Ocean Waves</span>
+            </div>
+            <input type="range" class="sound-volume" min="0" max="1" step="0.05" value="0">
+          </div>
+          
+          <!-- Campfire Card -->
+          <div class="sound-card" data-sound="fire">
+            <div class="sound-info">
+              <i class="fa-solid fa-fire sound-icon"></i>
+              <span>Campfire</span>
+            </div>
+            <input type="range" class="sound-volume" min="0" max="1" step="0.05" value="0">
+          </div>
+          
+          <!-- White Noise Card -->
+          <div class="sound-card" data-sound="white">
+            <div class="sound-info">
+              <i class="fa-solid fa-wave-square sound-icon"></i>
+              <span>White Noise</span>
+            </div>
+            <input type="range" class="sound-volume" min="0" max="1" step="0.05" value="0">
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Daily Analytics / Progress -->
+      <section class="glass-card stats-section">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-chart-simple"></i> Analytics</h2>
+          <button id="reset-stats" class="text-btn" title="Reset all statistics">Clear</button>
+        </div>
+        <div class="stats-summary">
+          <div class="stat-box">
+            <span class="stat-val" id="stat-sessions">0</span>
+            <span class="stat-lbl">Focus Blocks</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="stat-minutes">0h 0m</span>
+            <span class="stat-lbl">Focus Time</span>
+          </div>
+        </div>
+        <div class="chart-container">
+          <svg class="stats-chart" viewBox="0 0 400 150">
+            <!-- SVG Grid Lines -->
+            <line x1="40" y1="20" x2="380" y2="20" stroke="rgba(255, 255, 255, 0.05)" />
+            <line x1="40" y1="60" x2="380" y2="60" stroke="rgba(255, 255, 255, 0.05)" />
+            <line x1="40" y1="100" x2="380" y2="100" stroke="rgba(255, 255, 255, 0.05)" />
+            <line x1="40" y1="130" x2="380" y2="130" stroke="rgba(255, 255, 255, 0.15)" />
+            
+            <!-- Dynamic Chart Bars / Path will go here via JS -->
+            <g id="chart-bars"></g>
+            
+            <!-- X-Axis Labels -->
+            <g class="chart-labels">
+              <text x="65" y="145" text-anchor="middle">Mon</text>
+              <text x="115" y="145" text-anchor="middle">Tue</text>
+              <text x="165" y="145" text-anchor="middle">Wed</text>
+              <text x="215" y="145" text-anchor="middle">Thu</text>
+              <text x="265" y="145" text-anchor="middle">Fri</text>
+              <text x="315" y="145" text-anchor="middle">Sat</text>
+              <text x="365" y="145" text-anchor="middle">Sun</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Made with <i class="fa-solid fa-heart pulse"></i> for focus and productivity. Designed for Github deployment.</p>
+    </footer>
+  </div>
+
+  <!-- Audio Alerts (Buzzer) -->
+  <audio id="alert-sound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-84.wav" preload="auto"></audio>
+
+  <!-- JS Script -->
+  <script src="app.js"></script>
+</body>
+</html>
